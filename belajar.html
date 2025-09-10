@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <style>
+    body{
+        background: #e8f3fd;
+        margin: 0;
+        padding: 0;
+    }
+    .kelap-kelip {
+        animation: rgbBlink 2s infinite;
+        font-family: Arial, sans-serif;
+    }
+    @keyframes rgbBlink {
+        0%   { color: red; }
+        33%  { color: green; }
+        66%  { color: blue; }
+        100% { color: red; }
+    }
+    .center {
+        border: 2px solid black;
+        border-radius:10px;
+        width: 15vw;
+        padding: 15px;
+        width: 55vw;
+        font-family: monospace;
+        text-align: center;
+        box-shadow: 0 20px 25px rgba(0, 0, 0, 0.425);
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 120px;
+    }
+    input, select, button {
+        width: 80%;
+        padding: 8px;
+        margin: 5px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+    button {
+        animation: rgb 2s infinite;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    @keyframes rgb {
+        0%   { background-color: red; }
+        33%  { background-color: green; }
+        66%  { background-color: blue; }
+        100% { background-color: red; }
+    }
+    button:hover {
+        animation: rgb 15s infinite;
+    }
+    #hasil{
+        font-size: 40px;
+        color: red;
+        font-weight: bolder;
+    }
+    h2{
+        font-size: 25px;
+    }
+    </style>
+</head>
+<body>
+    <center>
+            <h1 class="kelap-kelip">kalkulator sederhana buatan enzul</h1>
+    </center>
+    <div class="container">
+        <div class="center">
+            <input type="number" id="angka1" placeholder="masukkan angka pertama">
+            <br />
+            <br>
+            <input type="number" id="angka2" placeholder="masukkan angka kedua">
+            <br>
+            <br>
+            <select id="operator">
+                <option value="tambah">+</option>
+                <option value="kurang">-</option>
+                <option value="kali">*</option>
+                <option value="bagi">/</option>
+            </select>
+            <br>
+            <br>
+            <button onclick="hitung()" >lihat hasil</button>
+            <h2>hasil :</h2>
+            <span id="hasil"></span>
+        </div>
+    </div>
+        
+</body>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const angka1 = document.getElementById("angka1");
+        const angka2 = document.getElementById("angka2");
+        const operator = document.getElementById("operator");
+        const hasil = document.getElementById("hasil");
+
+        function showConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function hitung() {
+            const nilai1 = angka1.value;
+            const nilai2 = angka2.value;
+            const op = operator.value;
+            if (nilai1 === "" || nilai2 === "") {
+                alert("Input tidak boleh kosong!");
+                return;
+            }
+            const n1 = parseInt(nilai1);
+            const n2 = parseInt(nilai2);
+            let result;
+            if (op === "tambah") {
+                result = n1 + n2;
+            } else if (op === "kurang") {
+                result = n1 - n2;
+            } else if (op === "kali") {
+                result = n1 * n2;
+            } else {
+                if (n2 === 0) {
+                    result = "tidak bisa dibagi 0";
+                } else {
+                    result = n1 / n2;
+                }
+            }
+            hasil.textContent = result;
+            showConfetti();
+        }
+    </script>
+</html>
